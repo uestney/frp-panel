@@ -1,6 +1,7 @@
 import http from '@/api/http'
 import { API_PATH } from '@/lib/consts'
 import { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from '@/lib/pb/api_auth'
+import { GetRegisterEnabledResponse } from '@/lib/pb/api_user'
 import { CommonResponse } from '@/lib/pb/common'
 import { BaseResponse } from '@/types/api'
 
@@ -12,6 +13,11 @@ export const login = async (req: LoginRequest) => {
 export const register = async (req: RegisterRequest) => {
   const res = await http.post(API_PATH + '/auth/register', RegisterRequest.toJson(req))
   return RegisterResponse.fromJson((res.data as BaseResponse).body)
+}
+
+export const getRegisterEnabled = async () => {
+  const res = await http.get(API_PATH + '/auth/register-enabled')
+  return GetRegisterEnabledResponse.fromJson((res.data as BaseResponse).body)
 }
 
 export const logout = async () => {

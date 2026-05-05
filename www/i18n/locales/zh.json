@@ -700,6 +700,22 @@
     "stats": {
       "label": "隧道名称",
       "tunnel_traffic": "隧道：{{name}}"
+    },
+    "import": {
+      "title": "导入",
+      "description": "从 JSON 文件导入隧道配置",
+      "select_file": "选择 JSON 文件",
+      "preview": "预览",
+      "confirm": "确认导入",
+      "progress": "正在导入 {{done}}/{{total}}...",
+      "success": "导入完成",
+      "partial_success": "导入完成：成功 {{done}}/{{total}}，失败 {{errors}} 条",
+      "invalid_format": "文件格式不正确"
+    },
+    "export": {
+      "title": "导出",
+      "success": "已导出 {{count}} 条隧道",
+      "no_data": "没有可导出的隧道"
     }
   },
   "server": {

@@ -27,7 +27,7 @@ COPY www/*.json ./
 RUN ls && mkdir -p ../cmd/frpp && pnpm build
 
 # Stage 2: Building binary
-FROM golang:1.22-alpine AS builder
+FROM golang:1.24-alpine AS builder
 WORKDIR /app
 # RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apk/repositories
 RUN apk update --no-cache && apk add --no-cache tzdata git bash

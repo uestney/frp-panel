@@ -33,6 +33,7 @@ func ConfigureRouter(appInstance app.Application, router *gin.Engine) {
 	api.POST("/v1/auth/cert", app.Wrapper(appInstance, auth.GetClientCert))
 	api.POST("/v1/auth/login", app.Wrapper(appInstance, auth.LoginHandler))
 	api.POST("/v1/auth/register", app.Wrapper(appInstance, auth.RegisterHandler))
+	api.GET("/v1/auth/register-enabled", platform.GetRegisterEnabled(appInstance))
 	api.GET("/v1/auth/logout", auth.RemoveJWTHandler(appInstance))
 
 	v1 := api.Group("/v1", middleware.JWTAuth(appInstance), middleware.AuthCtx(appInstance), middleware.RBAC(appInstance))

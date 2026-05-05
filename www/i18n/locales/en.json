@@ -705,6 +705,22 @@
     "stats": {
       "label": "Tunnel Name",
       "tunnel_traffic": "Tunnel: {{name}}"
+    },
+    "import": {
+      "title": "Import",
+      "description": "Import tunnel configurations from a JSON file",
+      "select_file": "Select JSON File",
+      "preview": "Preview",
+      "confirm": "Confirm Import",
+      "progress": "Importing {{done}}/{{total}}...",
+      "success": "Import completed successfully",
+      "partial_success": "Imported {{done}}/{{total}}, {{errors}} errors",
+      "invalid_format": "Invalid file format"
+    },
+    "export": {
+      "title": "Export",
+      "success": "Exported {{count}} tunnels",
+      "no_data": "No tunnels to export"
     }
   },
   "server": {

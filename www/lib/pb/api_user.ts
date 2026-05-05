@@ -113,6 +113,28 @@ export interface GetPlatformInfoResponse {
      * @generated from protobuf field: string github_proxy_url = 14;
      */
     githubProxyUrl: string;
+    /**
+     * @generated from protobuf field: bool enable_register = 15;
+     */
+    enableRegister: boolean;
+}
+/**
+ * @generated from protobuf message api_user.GetRegisterEnabledRequest
+ */
+export interface GetRegisterEnabledRequest {
+}
+/**
+ * @generated from protobuf message api_user.GetRegisterEnabledResponse
+ */
+export interface GetRegisterEnabledResponse {
+    /**
+     * @generated from protobuf field: optional common.Status status = 1;
+     */
+    status?: Status;
+    /**
+     * @generated from protobuf field: bool enable_register = 2;
+     */
+    enableRegister: boolean;
 }
 // @generated message type with reflection information, may provide speed optimized methods
 class GetUserInfoRequest$Type extends MessageType<GetUserInfoRequest> {
@@ -326,7 +348,8 @@ class GetPlatformInfoResponse$Type extends MessageType<GetPlatformInfoResponse> 
             { no: 11, name: "master_api_scheme", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 12, name: "client_rpc_url", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 13, name: "client_api_url", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
-            { no: 14, name: "github_proxy_url", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+            { no: 14, name: "github_proxy_url", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 15, name: "enable_register", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<GetPlatformInfoResponse>): GetPlatformInfoResponse {
@@ -344,6 +367,7 @@ class GetPlatformInfoResponse$Type extends MessageType<GetPlatformInfoResponse> 
         message.clientRpcUrl = "";
         message.clientApiUrl = "";
         message.githubProxyUrl = "";
+        message.enableRegister = false;
         if (value !== undefined)
             reflectionMergePartial<GetPlatformInfoResponse>(this, message, value);
         return message;
@@ -394,6 +418,9 @@ class GetPlatformInfoResponse$Type extends MessageType<GetPlatformInfoResponse> 
                     break;
                 case /* string github_proxy_url */ 14:
                     message.githubProxyUrl = reader.string();
+                    break;
+                case /* bool enable_register */ 15:
+                    message.enableRegister = reader.bool();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -449,6 +476,9 @@ class GetPlatformInfoResponse$Type extends MessageType<GetPlatformInfoResponse> 
         /* string github_proxy_url = 14; */
         if (message.githubProxyUrl !== "")
             writer.tag(14, WireType.LengthDelimited).string(message.githubProxyUrl);
+        /* bool enable_register = 15; */
+        if (message.enableRegister !== false)
+            writer.tag(15, WireType.Varint).bool(message.enableRegister);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -459,3 +489,82 @@ class GetPlatformInfoResponse$Type extends MessageType<GetPlatformInfoResponse> 
  * @generated MessageType for protobuf message api_user.GetPlatformInfoResponse
  */
 export const GetPlatformInfoResponse = new GetPlatformInfoResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class GetRegisterEnabledRequest$Type extends MessageType<GetRegisterEnabledRequest> {
+    constructor() {
+        super("api_user.GetRegisterEnabledRequest", []);
+    }
+    create(value?: PartialMessage<GetRegisterEnabledRequest>): GetRegisterEnabledRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        if (value !== undefined)
+            reflectionMergePartial<GetRegisterEnabledRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: GetRegisterEnabledRequest): GetRegisterEnabledRequest {
+        return target ?? this.create();
+    }
+    internalBinaryWrite(message: GetRegisterEnabledRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message api_user.GetRegisterEnabledRequest
+ */
+export const GetRegisterEnabledRequest = new GetRegisterEnabledRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class GetRegisterEnabledResponse$Type extends MessageType<GetRegisterEnabledResponse> {
+    constructor() {
+        super("api_user.GetRegisterEnabledResponse", [
+            { no: 1, name: "status", kind: "message", T: () => Status },
+            { no: 2, name: "enable_register", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+        ]);
+    }
+    create(value?: PartialMessage<GetRegisterEnabledResponse>): GetRegisterEnabledResponse {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.enableRegister = false;
+        if (value !== undefined)
+            reflectionMergePartial<GetRegisterEnabledResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: GetRegisterEnabledResponse): GetRegisterEnabledResponse {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* optional common.Status status */ 1:
+                    message.status = Status.internalBinaryRead(reader, reader.uint32(), options, message.status);
+                    break;
+                case /* bool enable_register */ 2:
+                    message.enableRegister = reader.bool();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: GetRegisterEnabledResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* optional common.Status status = 1; */
+        if (message.status)
+            Status.internalBinaryWrite(message.status, writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* bool enable_register = 2; */
+        if (message.enableRegister !== false)
+            writer.tag(2, WireType.Varint).bool(message.enableRegister);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message api_user.GetRegisterEnabledResponse
+ */
+export const GetRegisterEnabledResponse = new GetRegisterEnabledResponse$Type();

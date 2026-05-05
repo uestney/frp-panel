@@ -36,4 +36,12 @@ message GetPlatformInfoResponse {
   string client_rpc_url = 12;
   string client_api_url = 13;
   string github_proxy_url = 14;
+  bool enable_register = 15;
+}
+
+message GetRegisterEnabledRequest {}
+
+message GetRegisterEnabledResponse {
+  optional common.Status status = 1;
+  bool enable_register = 2;
 }

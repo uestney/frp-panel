@@ -100,7 +100,7 @@ export function PlatformSettingsForm() {
 					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-2">
 						{/* 使用服务器代理开关 */}
 						<FormField
-							control={form.control}
+							control={form.control as any}
 							name="useServerGithubProxyUrl"
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
@@ -117,7 +117,7 @@ export function PlatformSettingsForm() {
 
 						{/* 自定义 GitHub Proxy URL */}
 						<FormField
-							control={form.control}
+							control={form.control as any}
 							name="githubProxyUrl"
 							render={({ field }) => (
 								<FormItem>
@@ -132,7 +132,7 @@ export function PlatformSettingsForm() {
 
 						{/* 自定义 API URL */}
 						<FormField
-							control={form.control}
+							control={form.control as any}
 							name="clientApiUrl"
 							render={({ field }) => (
 								<FormItem>
@@ -147,7 +147,7 @@ export function PlatformSettingsForm() {
 
 						{/* 自定义 RPC URL */}
 						<FormField
-							control={form.control}
+							control={form.control as any}
 							name="clientRpcUrl"
 							render={({ field }) => (
 								<FormItem>

@@ -3,6 +3,7 @@ import { useStore } from '@nanostores/react'
 import { useRouter } from 'next/router'
 import { $platformInfo, $userInfo, $statusOnline, $token } from '@/store/user'
 import { getUserInfo } from '@/api/user'
+import { getRegisterEnabled } from '@/api/auth'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { getPlatformInfo } from '@/api/platform'
@@ -47,6 +48,12 @@ export const RegisterAndLogin = () => {
   const userInfo = useStore($userInfo)
   const { t } = useTranslation()
 
+  const { data: registerSetting } = useQuery({
+    queryKey: ['registerEnabled'],
+    queryFn: getRegisterEnabled,
+    retry: false,
+  })
+
   const platformInfo = useQuery({
     queryKey: ['platformInfo'],
     queryFn: getPlatformInfo,
@@ -73,7 +80,7 @@ export const RegisterAndLogin = () => {
           {t('common.login')}
         </Button>
       )}
-      {!userInfo && (
+      {!userInfo && registerSetting?.enableRegister && (
         <Button variant="ghost" size="sm" onClick={() => router.push('/register')}>
           {t('common.register')}
         </Button>

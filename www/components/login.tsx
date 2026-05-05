@@ -60,7 +60,7 @@ export function LoginComponent() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <FormField
-            control={form.control}
+            control={form.control as any}
             name="username"
             render={({ field }) => (
               <FormItem>
@@ -73,7 +73,7 @@ export function LoginComponent() {
             )}
           />
           <FormField
-            control={form.control}
+            control={form.control as any}
             name="password"
             render={({ field }) => (
               <FormItem>

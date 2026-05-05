@@ -62,6 +62,14 @@ func getPlatformInfo(appInstance app.Application, c *gin.Context) (*pb.GetPlatfo
 		clientAPIUrl = fmt.Sprintf("%s://%s:%d", appInstance.GetConfig().Master.APIScheme, appInstance.GetConfig().Master.RPCHost, appInstance.GetConfig().Master.APIPort)
 	}
 
+	enableRegister := appInstance.GetConfig().App.EnableRegister
+	if !enableRegister {
+		userCount, err := dao.NewQuery(appCtx).AdminCountUsers()
+		if err == nil && userCount == 0 {
+			enableRegister = true
+		}
+	}
+
 	return &pb.GetPlatformInfoResponse{
 		Status:                  &pb.Status{Code: pb.RespCode_RESP_CODE_SUCCESS, Message: "ok"},
 		TotalClientCount:        int32(totalClients),
@@ -77,5 +85,6 @@ func getPlatformInfo(appInstance app.Application, c *gin.Context) (*pb.GetPlatfo
 		ClientRpcUrl:            clientRPCUrl,
 		ClientApiUrl:            clientAPIUrl,
 		GithubProxyUrl:          appInstance.GetConfig().App.GithubProxyUrl,
+		EnableRegister:          enableRegister,
 	}, nil
 }

@@ -36,7 +36,8 @@ type RespType interface {
 		pb.CreateEndpointResponse | pb.DeleteEndpointResponse | pb.UpdateEndpointResponse | pb.GetEndpointResponse | pb.ListEndpointsResponse |
 		pb.CreateWireGuardResponse | pb.DeleteWireGuardResponse | pb.UpdateWireGuardResponse | pb.GetWireGuardResponse | pb.ListWireGuardsResponse |
 		pb.CreateWireGuardLinkResponse | pb.DeleteWireGuardLinkResponse | pb.UpdateWireGuardLinkResponse | pb.GetWireGuardLinkResponse | pb.ListWireGuardLinksResponse |
-		pb.GetWireGuardRuntimeInfoResponse | pb.GetNetworkTopologyResponse
+		pb.GetWireGuardRuntimeInfoResponse | pb.GetNetworkTopologyResponse |
+		pb.GetRegisterEnabledResponse
 }
 
 func OKResp[T RespType](c *gin.Context, origin *T) {

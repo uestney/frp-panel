@@ -148,7 +148,7 @@ export function UserProfileForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* UserID (read-only) */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="UserID"
                 render={({ field }) => (
                   <FormItem>
@@ -162,7 +162,7 @@ export function UserProfileForm() {
 
               {/* TenantID (read-only) */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="TenantID"
                 render={({ field }) => (
                   <FormItem>
@@ -176,7 +176,7 @@ export function UserProfileForm() {
 
               {/* UserName */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="UserName"
                 render={({ field }) => (
                   <FormItem>
@@ -191,7 +191,7 @@ export function UserProfileForm() {
 
               {/* Email */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="Email"
                 render={({ field }) => (
                   <FormItem>
@@ -206,7 +206,7 @@ export function UserProfileForm() {
 
               {/* Role (read-only badge style) */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="Role"
                 render={({ field }) => (
                   <FormItem className="md:col-span-2">
@@ -230,7 +230,7 @@ export function UserProfileForm() {
 
               {/* New Password */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="NewPassword"
                 render={({ field }) => (
                   <FormItem>
@@ -245,7 +245,7 @@ export function UserProfileForm() {
 
               {/* Confirm Password */}
               <FormField
-                control={form.control}
+                control={form.control as any}
                 name="ConfirmPassword"
                 render={({ field }) => (
                   <FormItem>
